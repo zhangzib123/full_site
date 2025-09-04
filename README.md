@@ -23,32 +23,34 @@ co = ChromiumOptions().auto_port().set_browser_path(
 spider = Full_stack_collection(url='http://www.news.cn/')
 在代码中找到种子 URL 初始化代码段，传入待采集网站的根 URL（示例为新华网，可根据实际需求修改）：
 2、
-    def __init__(self, url=None):
+    def __init__(self, url=None):    
         # 信息源id 信息源名称
-        self.pSid = 123456
-        self.infoSourceName = "全站采集"
-        """ 栏目配置信息 """
-        # 栏目id 栏目名称
-        self.sid = 234567
-        self.columnName = "新华网"
-        # 栏目编码
-        self.code = 345678
-        # 栏目地址
-        self.columnAddress =url
-
-        self.base_dir = os.getcwd()
-这里pSid、infoSourceName、sid 、columnName、code、columnAddress信息是固定写死的，不影响文章内容获取，可以自定义删除修改
+        self.pSid = 123456	
+        self.infoSourceName = "全站采集"	
+        """ 栏目配置信息 """	
+        # 栏目id 栏目名称	
+        self.sid = 234567	
+        self.columnName = "新华网"	
+        # 栏目编码		
+        self.code = 345678	
+        # 栏目地址	
+        self.columnAddress =url	
+        self.base_dir = os.getcwd()	
+这里pSid、infoSourceName、sid 、columnName、code、columnAddress信息是固定写死的，不影响文章内容获取，可以自定义删除修改	
+<br>
 3、项目运行步骤
-完成上述「依赖安装」「浏览器路径配置」「种子 URL 设置」后，保存url爬取（自定义框架）.py文件。
-直接运行该 Python 文件（可通过 Python IDE 右键运行，或在终端执行python url爬取（自定义框架）.py）。
-程序运行后，将自动启动 Edge 浏览器，按照预设逻辑执行 URL 分类、文章抽取与数据存储操作。
-三、项目优化
-整个项目基于url分类算法和文章智能抽取算法两大算法构成，大部分文章类网站都能够很好识别，但url分类算法及文章智能分析算法还需要进行优化
-使得项目可以100%对每个网站进行采集，需要说明的一点，项目一开始想要直接使用newspaper这个第三方库进行文章分析，但是发现分析效果很差
-所以自己又对该库进行了魔改，将一些核心算法替换成了比较好的分析算法
+完成上述「依赖安装」「浏览器路径配置」「种子 URL 设置」后，保存url爬取（自定义框架）.py文件。	
+直接运行该 Python 文件（可通过 Python IDE 右键运行，或在终端执行python url爬取（自定义框架）.py）。		
+程序运行后，将自动启动 Edge 浏览器，按照预设逻辑执行 URL 分类、文章抽取与数据存储操作。	
+<br>
+四、项目优化
+整个项目基于url分类算法和文章智能抽取算法两大算法构成，大部分文章类网站都能够很好识别，但url分类算法及文章智能分析算法还需要进行优化	
+使得项目可以100%对每个网站进行采集，需要说明的一点，项目一开始想要直接使用newspaper这个第三方库进行文章分析，但是发现分析效果很差	
+所以自己又对该库进行了魔改，将一些核心算法替换成了比较好的分析算法	
 贡献邀请、
-若您在使用过程中发现算法漏洞或有更好的优化方案，欢迎对项目代码进行修改完善，共同提升项目的适配性与稳定性。
-四、注意事项
+若您在使用过程中发现算法漏洞或有更好的优化方案，欢迎对项目代码进行修改完善，共同提升项目的适配性与稳定性。	
+<br>
+五、注意事项
 合规性要求：本项目仅用于合法合规的内容采集，使用前需确保已获得目标网站的爬取授权，遵守《中华人民共和国网络安全法》及网站robots.txt协议，严禁用于非法爬取、侵犯他人知识产权的行为。
 反爬规避建议：爬取过程中建议设置合理的请求间隔（如通过time.sleep()函数），避免短时间内高频请求导致本地 IP 被目标网站封禁。
 常见问题处理：若运行时出现「浏览器驱动不兼容」错误，需下载与本地 Edge 浏览器版本一致的chromedriver，并重新配置浏览器路径；若出现「依赖缺失」错误，需根据终端提示补充安装对应依赖包。
